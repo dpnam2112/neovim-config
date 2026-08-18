@@ -15,6 +15,16 @@ return {
         capabilities = capabilities,
       })
 
+      vim.lsp.config("clangd", {
+      capabilities = capabilities,
+      root_dir = vim.fs.root(0, {
+          "compile_commands.json",
+          "build/compile_commands.json",
+          "compile_flags.txt",
+          ".git",
+        }),
+      })
+
       -- per-server tweaks
       vim.lsp.config("lua_ls", {
         settings = {

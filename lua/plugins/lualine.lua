@@ -1,10 +1,12 @@
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" }, -- optional but pretty
+  dependencies = {
+    "nvim-tree/nvim-web-devicons",
+  }, -- optional but pretty
   config = function()
     require("lualine").setup {
       options = {
-        theme = "catppuccin", -- auto picks your Catppuccin palette
+        theme = "catppuccin-nvim", -- auto picks your Catppuccin palette
         icons_enabled = true,
         section_separators = { left = "", right = "" },
         component_separators = "|",
