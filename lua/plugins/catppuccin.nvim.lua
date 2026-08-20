@@ -5,13 +5,15 @@ return {
   config = function()
     require("catppuccin").setup({
       background = {      -- :h background
-        light = "macchiato",
-        dark = "frappe",
+        light = "latte",
+        dark = "macchiato",
       },
       transparent_background = true,
       custom_highlights = {
         NormalFloat = { bg = "none" },
-        TelescopeBorder = { bg = "none" }
+        -- TelescopeBorder = { bg = "none" }.
+        FzfLuaBorder = { bg = "none" },
+        FzfLuaTitle = { bg = "none" },
       },
       show_end_of_buffer = false,
       term_colors = true,
@@ -38,10 +40,10 @@ return {
         cmp = true,
         gitsigns = true,
         nvimtree = true,
-        telescope = true,
         treesitter = true,
         notify = true,
         mini = true,
+        fzf = true
       },
     })
     vim.cmd.colorscheme("catppuccin")
