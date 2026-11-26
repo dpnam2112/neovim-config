@@ -1,35 +1,35 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate", -- runs :TSUpdate after install
+  branch = "main",
+  lazy = false,            -- main branch doesn't support lazy-loading
+  build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter.configs").setup {
-      -- Languages you want parsers for
-      ensure_installed = {
-        "lua", "c", "cpp", "vim", "vimdoc", "query", "bash", "python", "javascript", "html", "css", "go", "terraform"
-      },
+    local ts = require("nvim-treesitter")
 
-      -- Install parsers synchronously
-      sync_install = false,
+    -- replaces ensure_installed
+    ts.install({
+      "lua", "c", "cpp", "vim", "vimdoc", "query", "bash",
+      "python", "javascript", "html", "css", "go", "terraform",
+    })
 
-      -- Automatically install missing parsers when entering buffer
-      auto_install = true,
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang then return end
 
-      highlight = {
-        enable = true,              -- enable syntax highlighting
-        additional_vim_regex_highlighting = false, -- turn off old regex highlighting
-      },
+        -- replaces auto_install: install a missing parser if one exists
+        if not vim.tbl_contains(ts.get_installed(), lang)
+          and vim.tbl_contains(ts.get_available(), lang) then
+          ts.install(lang)   -- async; reopen the file (:e) after it finishes
+          return
+        end
 
-      indent = { enable = true },  -- smarter indentation
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "gnn",   -- start selection
-          node_incremental = "grn", -- expand to next node
-          scope_incremental = "grc",
-          node_decremental = "grm", -- shrink selection
-        },
-      },
-    }
+        -- replaces highlight = { enable = true }
+        if pcall(vim.treesitter.start, args.buf, lang) then
+          -- replaces indent = { enable = true }
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
+    })
   end,
 }
-
